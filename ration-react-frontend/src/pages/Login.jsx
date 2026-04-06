@@ -1,97 +1,54 @@
-import { useState } from 'react';
+import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { userLogin, shopkeeperLogin } from '../services/api';
-import Card from '../components/Card';
 
-const Login = () => {
-    const navigate = useNavigate();
+export default function Login() {
+  const navigate = useNavigate();
 
-    // User State
-    const [username, setUsername] = useState('');
-    const [password, setPassword] = useState('');
-    const [userMsg, setUserMsg] = useState('');
+  return (
+    <div className="auth-container" style={{ flexDirection: 'column', textAlign: 'center' }}>
+      
+      <div className="animate-fade-in" style={{ marginBottom: '4rem' }}>
+        <img src="https://upload.wikimedia.org/wikipedia/commons/8/81/TamilNadu_Logo.svg" alt="TN Logo" style={{ height: '100px', marginBottom: '1.5rem', filter: 'drop-shadow(0 0 15px rgba(16, 185, 129, 0.4))' }} />
+        <h1 className="text-gradient" style={{ fontSize: '3rem', margin: '0 0 0.5rem 0' }}>Tamil Nadu PDS</h1>
+        <p style={{ fontSize: '1.1rem', color: 'var(--text-muted)', letterSpacing: '1px' }}>Welcome to the Digital Ration Card Portal</p>
+      </div>
 
-    // Shopkeeper State
-    const [shopId, setShopId] = useState('');
-    const [shopPass, setShopPass] = useState('');
-    const [shopMsg, setShopMsg] = useState('');
+      <div className="animate-fade-in" style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(320px, 1fr))', gap: '2.5rem', width: '100%', maxWidth: '850px' }}>
+        
+        {/* CITIZEN PORTAL CHOICE */}
+        <div 
+          className="glass-panel" 
+          style={{ padding: '3rem 2rem', cursor: 'pointer', transition: 'all 0.3s ease', border: '1px solid rgba(16, 185, 129, 0.2)' }}
+          onClick={() => navigate('/login/user')}
+          onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-10px)'; e.currentTarget.style.boxShadow = '0 20px 40px rgba(16, 185, 129, 0.1)'; }}
+          onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
+        >
+          <div style={{ fontSize: '4rem', marginBottom: '1.5rem' }}>👨‍👩‍👧‍👦</div>
+          <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem', color: '#10b981' }}>Citizen Portal</h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: '1.6' }}>Log in to view family quota, book rations, and manage your smart card services.</p>
+          <button className="btn btn-primary" style={{ marginTop: '2rem', width: '100%' }}>Proceed to Login</button>
+        </div>
 
-    const handleUserLogin = async () => {
-        setUserMsg('');
-        try {
-            const data = await userLogin(username, password);
-            if (data.message === "Login success") {
-                alert("User Login Successful");
-                navigate('/userhome');
-            } else {
-                setUserMsg(data.message || "Invalid credentials");
-            }
-        } catch (error) {
-            setUserMsg("Error connecting to server");
-        }
-    };
+        {/* SHOPKEEPER PORTAL CHOICE */}
+        <div 
+          className="glass-panel" 
+          style={{ padding: '3rem 2rem', cursor: 'pointer', transition: 'all 0.3s ease', border: '1px solid rgba(249, 115, 22, 0.2)' }}
+          onClick={() => navigate('/login/shop')}
+          onMouseEnter={(e) => { e.currentTarget.style.transform = 'translateY(-10px)'; e.currentTarget.style.boxShadow = '0 20px 40px rgba(249, 115, 22, 0.1)'; }}
+          onMouseLeave={(e) => { e.currentTarget.style.transform = 'translateY(0)'; e.currentTarget.style.boxShadow = 'none'; }}
+        >
+          <div style={{ fontSize: '4rem', marginBottom: '1.5rem' }}>🏢</div>
+          <h2 style={{ fontSize: '1.8rem', marginBottom: '1rem', color: '#f97316' }}>Shopkeeper Desk</h2>
+          <p style={{ color: 'var(--text-muted)', fontSize: '0.9rem', lineHeight: '1.6' }}>Log in to manage shop stock, update timings, and track community bookings.</p>
+          <button className="btn" style={{ marginTop: '2rem', width: '100%', background: '#f97316', color: 'white' }}>Proceed to Desk</button>
+        </div>
 
-    const handleShopLogin = async () => {
-        setShopMsg('');
-        try {
-            const data = await shopkeeperLogin(shopId, shopPass);
-            if (data.message === "Login success") {
-                alert("Shopkeeper Login Successful");
-                navigate('/shopkeeperhome');
-            } else {
-                setShopMsg(data.message || "Invalid credentials");
-            }
-        } catch (error) {
-            setShopMsg("Error connecting to server");
-        }
-    };
+      </div>
 
-    return (
-        <>
-            <header>Digital Ration Card System</header>
-            <div className="home-container">
-                {/* USER LOGIN */}
-                <Card className="home-card">
-                    <h3>Ration Card Holder</h3>
-                    <input 
-                        type="text" 
-                        placeholder="Username" 
-                        value={username} 
-                        onChange={(e) => setUsername(e.target.value)} 
-                    />
-                    <input 
-                        type="password" 
-                        placeholder="Password" 
-                        value={password} 
-                        onChange={(e) => setPassword(e.target.value)} 
-                    />
-                    <button className="userlogin" onClick={handleUserLogin}>Login</button>
-                    <button className="register-btn" onClick={() => navigate('/register/user')}>Register</button>
-                    {userMsg && <div className="msg">{userMsg}</div>}
-                </Card>
+      <div style={{ marginTop: '4rem', color: 'var(--text-muted)', fontSize: '0.85rem' }}>
+        Official Portal of Civil Supplies and Consumer Protection Department, Government of Tamil Nadu.
+      </div>
 
-                {/* SHOPKEEPER LOGIN */}
-                <Card className="home-card">
-                    <h3>Shopkeeper</h3>
-                    <input 
-                        type="text" 
-                        placeholder="Shop Username" 
-                        value={shopId} 
-                        onChange={(e) => setShopId(e.target.value)} 
-                    />
-                    <input 
-                        type="password" 
-                        placeholder="Password" 
-                        value={shopPass} 
-                        onChange={(e) => setShopPass(e.target.value)} 
-                    />
-                    <button className="shoplogin" onClick={handleShopLogin}>Login</button>
-                    <button className="register-btn" onClick={() => navigate('/register/shop')}>Register</button>
-                    {shopMsg && <div className="msg">{shopMsg}</div>}
-                </Card>
-            </div>
-        </>
-    );
-};
-
-export default Login;
+    </div>
+  );
+}

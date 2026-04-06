@@ -1,141 +1,185 @@
-body {
-  font-family: Arial, sans-serif;
-  background: #f4f6f9;
-  text-align: center;
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap');
+
+:root {
+  --primary-color: #4f46e5;
+  --primary-hover: #4338ca;
+  --secondary-color: #10b981;
+  --bg-dark: #0f172a;
+  --bg-card: rgba(30, 41, 59, 0.7);
+  --text-main: #f8fafc;
+  --text-muted: #94a3b8;
+  --border-color: rgba(255, 255, 255, 0.1);
+  --glass-bg: rgba(15, 23, 42, 0.6);
+  --glass-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  --input-bg: rgba(15, 23, 42, 0.8);
+}
+
+* {
+  box-sizing: border-box;
   margin: 0;
   padding: 0;
 }
 
-header {
-  padding: 15px;
-  font-size: 22px;
-  font-weight: bold;
-  background: white;
-  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
-  margin-bottom: 20px;
+body {
+  font-family: 'Outfit', sans-serif;
+  background-color: var(--bg-dark);
+  color: var(--text-main);
+  background-image: 
+    radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), 
+    radial-gradient(at 50% 0%, hsla(225,39%,30%,0.2) 0, transparent 50%), 
+    radial-gradient(at 100% 0%, hsla(339,49%,30%,0.2) 0, transparent 50%);
+  background-attachment: fixed;
+  min-height: 100vh;
 }
 
-/* Container setups */
-.home-container {
+a {
+  color: var(--primary-color);
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: var(--primary-hover);
+}
+
+/* Glassmorphism Classes */
+.glass-panel {
+  background: var(--bg-card);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid var(--border-color);
+  border-radius: 16px;
+  box-shadow: var(--glass-shadow);
+}
+
+/* Typography */
+h1, h2, h3, h4 {
+  font-weight: 600;
+  margin-bottom: 1rem;
+}
+
+.text-gradient {
+  background: linear-gradient(to right, #60a5fa, #c084fc);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Forms */
+.form-group {
+  margin-bottom: 1.5rem;
   display: flex;
-  justify-content: center;
-  gap: 40px;
-  margin-top: 50px;
-  flex-wrap: wrap; /* for responsiveness */
+  flex-direction: column;
 }
 
-.auth-page-container {
-  display: flex;
-  justify-content: center;
-  margin-top: 30px;
-  margin-bottom: 30px;
+.form-group label {
+  font-size: 0.9rem;
+  color: var(--text-muted);
+  margin-bottom: 0.5rem;
 }
 
-/* Card setups */
-.card {
-  background: white;
-  padding: 30px;
-  border-radius: 10px;
-  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
-  text-align: left;
+.form-control {
+  background: var(--input-bg);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  padding: 0.75rem 1rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+  font-family: inherit;
 }
 
-.home-card {
-  width: 320px;
+.form-control:focus {
+  outline: none;
+  border-color: var(--primary-color);
+  box-shadow: 0 0 0 2px rgba(79, 70, 229, 0.2);
+}
+
+/* Buttons */
+.btn {
+  display: inline-block;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-weight: 500;
+  font-size: 1rem;
+  cursor: pointer;
+  border: none;
+  transition: all 0.3s ease;
+  font-family: inherit;
   text-align: center;
 }
 
-.shop-card {
-  width: 500px;
+.btn-primary {
+  background: var(--primary-color);
+  color: white;
 }
 
-.user-card {
-  width: 700px;
+.btn-primary:hover {
+  background: var(--primary-hover);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(79, 70, 229, 0.4);
 }
 
-/* Form Elements */
-label {
-  display: block;
-  margin-top: 10px;
-  font-size: 14px;
-}
-
-input, select {
+.btn-block {
   width: 100%;
-  padding: 10px;
-  margin-top: 5px;
-  border-radius: 6px;
-  border: 1px solid #ccc;
-  box-sizing: border-box; /* ensures padding doesn't affect width */
 }
 
-button {
+/* Animations */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-fade-in {
+  animation: fadeIn 0.5s ease forwards;
+}
+
+/* Layouts */
+.auth-container {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 100vh;
+  padding: 2rem;
+}
+
+.auth-card {
   width: 100%;
-  padding: 12px;
+  max-width: 450px;
+  padding: 2.5rem;
+}
+
+/* Voice Assistant Button */
+.voice-btn {
+  position: fixed;
+  bottom: 2rem;
+  right: 2rem;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--primary-color);
+  color: white;
   border: none;
-  border-radius: 6px;
+  box-shadow: 0 4px 20px rgba(79, 70, 229, 0.5);
   cursor: pointer;
-  margin-top: 15px;
-  font-size: 15px;
-  transition: opacity 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.3s ease;
+  z-index: 1000;
 }
 
-button:hover {
-  opacity: 0.9;
+.voice-btn:hover {
+  transform: scale(1.1);
 }
 
-.userlogin {
-  background: #1f5fbf;
-  color: white;
+.voice-btn.recording {
+  animation: pulse-recording 1.5s infinite;
+  background: #ef4444;
+  box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7);
 }
 
-.shoplogin {
-  background: #ff7a1a;
-  color: white;
-}
-
-.register-btn {
-  background: #eee;
-  color: #333;
-}
-
-.register-submit-btn-user {
-  background: #2f62d6;
-  color: white;
-  margin-top: 20px;
-}
-
-.register-submit-btn-shop {
-  background: #ff7a1a;
-  color: white;
-  margin-top: 20px;
-}
-
-.back-btn {
-  background: transparent;
-  color: #555;
-  margin-top: 10px;
-  text-decoration: underline;
-}
-
-.back-btn:hover {
-  color: #000;
-}
-
-.msg {
-  color: red;
-  margin-top: 10px;
-  font-size: 14px;
-}
-
-/* Responsive considerations */
-@media (max-width: 768px) {
-  .user-card, .shop-card, .home-card {
-    width: 90%;
-    margin: 0 auto;
-  }
-  .home-container {
-    flex-direction: column;
-    align-items: center;
-  }
+@keyframes pulse-recording {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0.7); }
+  70% { transform: scale(1.1); box-shadow: 0 0 0 15px rgba(239, 68, 68, 0); }
+  100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(239, 68, 68, 0); }
 }

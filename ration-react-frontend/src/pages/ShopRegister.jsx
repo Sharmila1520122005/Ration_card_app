@@ -1,70 +1,70 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
-import { registerShopkeeper } from '../services/api';
-import Card from '../components/Card';
+import api from '../services/api'; // we will use this later
 
-const ShopRegister = () => {
-    const navigate = useNavigate();
+export default function ShopRegister() {
+  const navigate = useNavigate();
+  const [formData, setFormData] = useState({
+    shopId: '',
+    shopName: '',
+    location: '',
+    password: ''
+  });
+  const [msg, setMsg] = useState('');
+
+  const handleChange = (e) => {
+    setFormData({ ...formData, [e.target.name]: e.target.value });
+  };
+
+  const handleRegister = async (e) => {
+    e.preventDefault();
+    setMsg('');
+    if (!formData.shopId || !formData.password) {
+        setMsg("Fill all required fields");
+        return;
+    }
     
-    // State
-    const [shopId, setShopId] = useState('');
-    const [password, setPassword] = useState('');
-    const [msg, setMsg] = useState('');
+    // Simulating completion for MVP
+    alert('Shopkeeper module registration requested.');
+    navigate('/login');
+  };
 
-    const handleRegister = async () => {
-        setMsg('');
-        if (!shopId || !password) {
-            setMsg("Fill all fields");
-            return;
-        }
-        if (password.length < 6) {
-            setMsg("Password must be at least 6 characters");
-            return;
-        }
+  return (
+    <div className="auth-container">
+      <div className="glass-panel auth-card animate-fade-in" style={{ maxWidth: '500px' }}>
+        <h2 className="text-gradient" style={{ textAlign: 'center', marginBottom: '2rem' }}>Shopkeeper Registration</h2>
+        
+        <form onSubmit={handleRegister}>
+          <div className="form-group">
+            <label>Shop ID / License Code *</label>
+            <input type="text" name="shopId" className="form-control" onChange={handleChange} required />
+          </div>
 
-        try {
-            const data = await registerShopkeeper({ shopId, password });
-            if (data.message === "Shopkeeper registered") {
-                alert(data.message);
-                navigate('/');
-            } else {
-                setMsg(data.message);
-            }
-        } catch (error) {
-            setMsg("Error connecting to server");
-        }
-    };
+          <div className="form-group">
+            <label>Shop Name</label>
+            <input type="text" name="shopName" className="form-control" onChange={handleChange} />
+          </div>
 
-    return (
-        <div className="auth-page-container">
-            <Card className="shop-card">
-                <h2>Shopkeeper Registration</h2>
-                
-                <label>Shop ID *</label>
-                <input 
-                    type="text" 
-                    value={shopId} 
-                    onChange={(e) => setShopId(e.target.value)} 
-                />
-                
-                <label>Password *</label>
-                <input 
-                    type="password" 
-                    value={password} 
-                    onChange={(e) => setPassword(e.target.value)} 
-                />
-                
-                <button className="register-submit-btn-shop" onClick={handleRegister}>
-                    Register
-                </button>
-                {msg && <div className="msg">{msg}</div>}
-                
-                <button className="back-btn" onClick={() => navigate('/')}>
-                    ← Back to Login
-                </button>
-            </Card>
+          <div className="form-group">
+            <label>Location Area</label>
+            <input type="text" name="location" className="form-control" onChange={handleChange} />
+          </div>
+
+          <div className="form-group">
+            <label>Master Password *</label>
+            <input type="password" name="password" className="form-control" onChange={handleChange} required />
+          </div>
+
+          <button type="submit" className="btn btn-primary btn-block" style={{ marginTop: '1rem', background: '#10b981' }}>
+            Register Shop
+          </button>
+          {msg && <div style={{ color: '#ef4444', marginTop: '1rem', textAlign: 'center' }}>{msg}</div>}
+        </form>
+
+        <div style={{ textAlign: 'center', marginTop: '1.5rem' }}>
+          <a href="/login" style={{ fontSize: '0.9rem' }}>&larr; Back to Login Dashboard</a>
         </div>
-    );
-};
-
-export default ShopRegister;
+      </div>
+    </div>
+  );
+}

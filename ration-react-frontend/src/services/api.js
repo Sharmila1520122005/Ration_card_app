@@ -1,23 +1,24 @@
 import axios from 'axios';
 
-const API_URL = 'http://localhost:3000';
+const API_BASE_URL = 'http://localhost:3000/api';
 
-export const userLogin = async (username, password) => {
-    const response = await axios.post(`${API_URL}/login`, { username, password });
-    return response.data;
-};
+const api = axios.create({
+  baseURL: API_BASE_URL,
+  headers: {
+    'Content-Type': 'application/json'
+  }
+});
 
-export const shopkeeperLogin = async (shopId, password) => {
-    const response = await axios.post(`${API_URL}/shop/login`, { shopId, password });
-    return response.data;
-};
+// Add Interceptors for JWT token handling
+api.interceptors.request.use(
+  (config) => {
+    const token = localStorage.getItem('token');
+    if (token) {
+      config.headers['Authorization'] = `Bearer ${token}`;
+    }
+    return config;
+  },
+  (error) => Promise.reject(error)
+);
 
-export const registerUser = async (userData) => {
-    const response = await axios.post(`${API_URL}/register`, userData);
-    return response.data;
-};
-
-export const registerShopkeeper = async (shopData) => {
-    const response = await axios.post(`${API_URL}/shop/register`, shopData);
-    return response.data;
-};
+export default api;
