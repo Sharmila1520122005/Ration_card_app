@@ -1,0 +1,141 @@
+body {
+  font-family: Arial, sans-serif;
+  background: #f4f6f9;
+  text-align: center;
+  margin: 0;
+  padding: 0;
+}
+
+header {
+  padding: 15px;
+  font-size: 22px;
+  font-weight: bold;
+  background: white;
+  box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+  margin-bottom: 20px;
+}
+
+/* Container setups */
+.home-container {
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  margin-top: 50px;
+  flex-wrap: wrap; /* for responsiveness */
+}
+
+.auth-page-container {
+  display: flex;
+  justify-content: center;
+  margin-top: 30px;
+  margin-bottom: 30px;
+}
+
+/* Card setups */
+.card {
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+  text-align: left;
+}
+
+.home-card {
+  width: 320px;
+  text-align: center;
+}
+
+.shop-card {
+  width: 500px;
+}
+
+.user-card {
+  width: 700px;
+}
+
+/* Form Elements */
+label {
+  display: block;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+input, select {
+  width: 100%;
+  padding: 10px;
+  margin-top: 5px;
+  border-radius: 6px;
+  border: 1px solid #ccc;
+  box-sizing: border-box; /* ensures padding doesn't affect width */
+}
+
+button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  margin-top: 15px;
+  font-size: 15px;
+  transition: opacity 0.2s ease;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+.userlogin {
+  background: #1f5fbf;
+  color: white;
+}
+
+.shoplogin {
+  background: #ff7a1a;
+  color: white;
+}
+
+.register-btn {
+  background: #eee;
+  color: #333;
+}
+
+.register-submit-btn-user {
+  background: #2f62d6;
+  color: white;
+  margin-top: 20px;
+}
+
+.register-submit-btn-shop {
+  background: #ff7a1a;
+  color: white;
+  margin-top: 20px;
+}
+
+.back-btn {
+  background: transparent;
+  color: #555;
+  margin-top: 10px;
+  text-decoration: underline;
+}
+
+.back-btn:hover {
+  color: #000;
+}
+
+.msg {
+  color: red;
+  margin-top: 10px;
+  font-size: 14px;
+}
+
+/* Responsive considerations */
+@media (max-width: 768px) {
+  .user-card, .shop-card, .home-card {
+    width: 90%;
+    margin: 0 auto;
+  }
+  .home-container {
+    flex-direction: column;
+    align-items: center;
+  }
+}
