@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Shopkeeper Registration</title>
+<style>
+body{font-family:Arial;background:#f2f4f7;margin:0;padding:40px;display:flex;justify-content:center;}
+.container{background:white;width:500px;padding:30px;border-radius:10px;box-shadow:0 4px 12px rgba(0,0,0,0.1);}
+label{display:block;margin-top:10px;font-size:14px;}
+input{width:100%;padding:9px;border:1px solid #ccc;border-radius:6px;margin-top:5px;}
+button{margin-top:20px;background:#ff7a1a;color:white;border:none;padding:12px;border-radius:6px;cursor:pointer;width:100%;font-size:15px;}
+.msg{color:red;margin-top:10px;}
+</style>
+</head>
+<body>
+<div class="container">
+<h2>Shopkeeper Registration</h2>
+<label>Shop ID *</label>
+<input type="text" id="shopId">
+<label>Password *</label>
+<input type="password" id="password">
+<button onclick="register()">Register</button>
+<div class="msg" id="msg"></div>
+<button onclick="back()">← Back to Login</button>
+</div>
+
+<script>
+function register(){
+    let shopId=document.getElementById("shopId").value;
+    let password=document.getElementById("password").value;
+    let msg=document.getElementById("msg"); msg.innerText="";
+    if(!shopId||!password){ msg.innerText="Fill all fields"; return; }
+    if(password.length<6){ msg.innerText="Password must be at least 6 characters"; return; }
+
+    fetch('http://localhost:3000/shop/register',{
+        method:'POST',
+        headers:{'Content-Type':'application/json'},
+        body:JSON.stringify({shopId,password})
+    })
+    .then(res=>res.json())
+    .then(data=>{
+        if(data.message==="Shopkeeper registered"){
+            alert(data.message);
+            window.location.href="index.html";
+        } else {
+            msg.innerText=data.message;
+        }
+    })
+    .catch(err=>{ msg.innerText="Error connecting to server"; });
+}
+
+function back(){ window.location.href="index.html"; }
+</script>
+</body>
+</html>
